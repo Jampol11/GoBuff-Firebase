@@ -34,10 +34,10 @@ window.registerUser = function () {
  const password = document.getElementById("password").value;
 
  createUserWithEmailAndPassword(auth, email, password)
- .then(async (userCredential) => {
+ .then((userCredential) => {
  const user = userCredential.user;
 
- await setDoc(doc(db, "users", user.uid), {
+ setDoc(doc(db, "users", user.uid), {
  firstName,
  lastName,
  email,
